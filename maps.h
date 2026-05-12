@@ -109,7 +109,7 @@ public:
 	// iterators are compatible if they point to the same collection and both are valid values
 	bool is_compatible(const iterator& o) const
 	{
-		return &_i2o.get() == &o._i2o.get() && !is_no_value();
+		return &_i2o->get() == &o._i2o->get() && !is_no_value();
 	}
 	
 	bool operator==(const iterator& o) const
@@ -1011,7 +1011,7 @@ public:
 	// iterators are compatible if they point to the same collection and both are valid values
 	bool is_compatible(const iterator& o) const
 	{
-		return &_i2o.get() == &o._i2o.get() && !is_no_value();
+		return &_i2o->get() == &o._i2o->get() && !is_no_value();
 	}
 	
 	bool operator==(const iterator& o) const
@@ -1825,7 +1825,7 @@ public:
 	// iterators are compatible if they point to the same collection and both are valid values
 	bool is_compatible(const iterator& o) const
 	{
-		return &_i2o.get() == &o._i2o.get() && !is_no_value();
+		return &_i2o->get() == &o._i2o->get() && !is_no_value();
 	}
 	
 	bool operator==(const iterator& o) const
