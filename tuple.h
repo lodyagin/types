@@ -632,63 +632,39 @@ struct recursive_helper<std::tuple<T0, Ts...>, Level> : recursive_helper<std::tu
 		s << dur.count() << "[" << Period::num << "/" << Period::den << "]";
 	}
 	
-	template<
-		class U,
-		class Tuple,
-		typename std::enable_if<
-			std::is_const<U>::value
-			&& std::is_same<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>::value,
-			bool
-		>::type = false
-	>
-	constexpr static const T0& get_by_unref_type(Tuple& tup)
+	template<class U, class Tuple>
+	constexpr static auto get_by_unref_type(Tuple& tup)
+		-> std::enable_if_t<
+		     (std::is_const_v<U> || !std::is_const_v<T0>) 
+			   && std::is_same_v<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>,
+		     decltype(std::get<Level>(tup))
+		   >
 	{
 		return std::get<Level>(tup);
 	}
 
-	template<
-		class U,
-		class Tuple,
-		typename std::enable_if<
-			!std::is_const<U>::value && !std::is_const<T0>::value
-			&& std::is_same<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>::value,
-			bool
-		>::type = false
-	>
-	constexpr static T0& get_by_unref_type(Tuple& tup)
-	{
-		return std::get<Level>(tup);
-	}
-
-	template<
-		class U,
-		class Tuple,
-		typename std::enable_if<
-			!std::is_const<U>::value && !std::is_const<T0>::value
-			&& std::is_same<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>::value,
-			bool
-		>::type = false
-	>
-	constexpr static const T0& get_by_unref_type(const Tuple& tup)
-	{
-		return std::get<Level>(tup);
-	}
-
-	template<
-		class U,
-		class Tuple,
-		typename std::enable_if<
-			!std::is_const<U>::value && std::is_const<T0>::value
-			&& std::is_same<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>::value,
-			bool
-		>::type = false
-	>
+	template<class U, class Tuple>
+	constexpr static auto get_by_unref_type(Tuple& tup)
+		-> std::enable_if_t<
+		     (!std::is_const_v<U> && std::is_const_v<T0>) 
+			   && std::is_same_v<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>,
+		     void
+		   >
 	// the error here means that you try to access a const field by a non-const type
-	constexpr static typename types::check_type<Tuple>::fail& get_by_unref_type(Tuple& tup)
 	{
+		return std::declval<typename types::check_type<Tuple>::fail&>();
 	}
 
-	using base::get_by_unref_type;
+	template<class U, class Tuple>
+	constexpr static auto get_by_unref_type(Tuple& tup)
+		-> std::enable_if_t<
+			   !std::is_same_v<types::remove_cvrefw_t<U>, types::remove_cvrefw_t<T0>>,
+		     decltype(base::template get_by_unref_type<U>(tup))
+		   >
+	{
+		// recursion to the base
+		return base::template get_by_unref_type<U>(tup);
+	}
 
 
 	/* get_or_default
