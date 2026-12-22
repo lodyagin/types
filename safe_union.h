@@ -208,6 +208,230 @@ struct holder<T1, T2, T3, T4, T5>
     operator T5&() { return t5; }
 };
 
+template<class T1, class T2, class T3, class T4, class T5, class T6>
+struct holder<T1, T2, T3, T4, T5, T6>
+{ 
+	  union { T1 t1; T2 t2; T3 t3; T4 t4; T5 t5; T6 t6; }; 
+
+    holder() noexcept {}
+
+    template<class... Args>
+    holder(type_of<T1>, Args&&... args) 
+        : t1(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T2>, Args&&... args) 
+        : t2(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T3>, Args&&... args) 
+        : t3(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T4>, Args&&... args) 
+        : t4(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T5>, Args&&... args) 
+        : t5(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T6>, Args&&... args) 
+        : t6(std::forward<Args>(args)...)
+    {}
+
+    ~holder() {}
+
+    operator T1&() { return t1; }
+    operator T2&() { return t2; }
+    operator T3&() { return t3; }
+    operator T4&() { return t4; }
+    operator T5&() { return t5; }
+    operator T6&() { return t6; }
+};
+
+template<class T1, class T2, class T3, class T4, class T5, class T6, class T7>
+struct holder<T1, T2, T3, T4, T5, T6, T7>
+{ 
+	  union { T1 t1; T2 t2; T3 t3; T4 t4; T5 t5; T6 t6; T7 t7; }; 
+
+    holder() noexcept {}
+
+    template<class... Args>
+    holder(type_of<T1>, Args&&... args) 
+        : t1(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T2>, Args&&... args) 
+        : t2(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T3>, Args&&... args) 
+        : t3(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T4>, Args&&... args) 
+        : t4(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T5>, Args&&... args) 
+        : t5(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T6>, Args&&... args) 
+        : t6(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T7>, Args&&... args) 
+        : t7(std::forward<Args>(args)...)
+    {}
+
+    ~holder() {}
+
+    operator T1&() { return t1; }
+    operator T2&() { return t2; }
+    operator T3&() { return t3; }
+    operator T4&() { return t4; }
+    operator T5&() { return t5; }
+    operator T6&() { return t6; }
+    operator T7&() { return t7; }
+};
+
+template<class T1, class T2, class T3, class T4, class T5, class T6, class T7, class T8>
+struct holder<T1, T2, T3, T4, T5, T6, T7, T8>
+{ 
+	  union { T1 t1; T2 t2; T3 t3; T4 t4; T5 t5; T6 t6; T7 t7; T8 t8; }; 
+
+    holder() noexcept {}
+
+    template<class... Args>
+    holder(type_of<T1>, Args&&... args) 
+        : t1(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T2>, Args&&... args) 
+        : t2(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T3>, Args&&... args) 
+        : t3(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T4>, Args&&... args) 
+        : t4(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T5>, Args&&... args) 
+        : t5(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T6>, Args&&... args) 
+        : t6(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T7>, Args&&... args) 
+        : t7(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T8>, Args&&... args) 
+        : t8(std::forward<Args>(args)...)
+    {}
+
+    ~holder() {}
+
+    operator T1&() { return t1; }
+    operator T2&() { return t2; }
+    operator T3&() { return t3; }
+    operator T4&() { return t4; }
+    operator T5&() { return t5; }
+    operator T6&() { return t6; }
+    operator T7&() { return t7; }
+    operator T8&() { return t8; }
+};
+
+template<class T1, class T2, class T3, class T4, class T5, class T6, class T7, class T8, class T9>
+struct holder<T1, T2, T3, T4, T5, T6, T7, T8, T9>
+{ 
+	  union { T1 t1; T2 t2; T3 t3; T4 t4; T5 t5; T6 t6; T7 t7; T8 t8; T9 t9; }; 
+
+    holder() noexcept {}
+
+    template<class... Args>
+    holder(type_of<T1>, Args&&... args) 
+        : t1(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T2>, Args&&... args) 
+        : t2(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T3>, Args&&... args) 
+        : t3(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T4>, Args&&... args) 
+        : t4(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T5>, Args&&... args) 
+        : t5(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T6>, Args&&... args) 
+        : t6(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T7>, Args&&... args) 
+        : t7(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T8>, Args&&... args) 
+        : t8(std::forward<Args>(args)...)
+    {}
+
+    template<class... Args>
+    holder(type_of<T9>, Args&&... args) 
+        : t9(std::forward<Args>(args)...)
+    {}
+
+    ~holder() {}
+
+    operator T1&() { return t1; }
+    operator T2&() { return t2; }
+    operator T3&() { return t3; }
+    operator T4&() { return t4; }
+    operator T5&() { return t5; }
+    operator T6&() { return t6; }
+    operator T7&() { return t7; }
+    operator T8&() { return t8; }
+    operator T9&() { return t9; }
+};
+
 // ...
 
 // helper functions for switch cases
