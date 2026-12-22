@@ -342,6 +342,43 @@ struct is_subset<
 {
 };
 
+// Deal with functions who do output through a lambda
+namespace lambda_output
+{
+
+template<std::input_or_output_iterator OutIt>
+struct helper
+{
+	OutIt& out;
+
+	template<class T, class... Args>
+	  requires std::output_iterator<OutIt, T>
+  void operator()(T&& val, Args&&...) const
+	{
+		*out++ = std::forward<T>(val);
+	}
+};
+
+template<
+	class ValueType,
+	class Fun,
+	std::output_iterator<ValueType> OutIt,
+	class... Args
+>
+  requires std::invocable<Fun, Args..., helper<OutIt>>
+
+OutIt to_output_iterator(Fun&& fun, OutIt out, Args&&... args)
+{
+	std::invoke(
+		std::forward<Fun>(fun),
+		std::forward<Args>(args)...,
+		helper<OutIt>{out}
+	);
+	return out;
+}
+
+} // namespace lambda_output
+
 } // types
 
 #endif
