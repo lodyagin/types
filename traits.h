@@ -1841,7 +1841,55 @@ Result compare(
 } // namespace sequence
 } // namespace comparison
 
-#endif
+namespace types
+{
+namespace integral
+{
 
+template<class T>
+struct twice_of_size;
+
+template<>
+struct twice_of_size<uint8_t>
+{
+	using type = uint16_t;
+};
+
+template<>
+struct twice_of_size<int8_t>
+{
+	using type = int16_t;
+};
+
+template<>
+struct twice_of_size<uint16_t>
+{
+	using type = uint32_t;
+};
+
+template<>
+struct twice_of_size<int16_t>
+{
+	using type = int32_t;
+};
+
+template<>
+struct twice_of_size<uint32_t>
+{
+	using type = uint64_t;
+};
+
+template<>
+struct twice_of_size<int32_t>
+{
+	using type = int64_t;
+};
+
+} // namespace integral
+
+} // namespace types
+
+
+#endif
 
 
